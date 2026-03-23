@@ -1,0 +1,46 @@
+{% extends 'base.html' %} {% block content %}
+<h1>Upload New Movie Data</h1>
+<p>
+  Our recommendation system thrives on data! By uploading a new CSV file, you
+  can:
+</p>
+<ul>
+  <li>Add new movies to the dataset.</li>
+  <li>Incorporate additional user ratings to enhance the model's accuracy.</li>
+  <li>Enable more diverse and personalized recommendations.</li>
+</ul>
+<p>
+  <strong>How does it work?</strong> The uploaded CSV file is processed to
+  extract relevant data, which is then used to retrain the recommendation model
+  dynamically. This ensures the recommendations stay up-to-date with the latest
+  information.
+</p>
+<p><strong>File Format:</strong></p>
+<ul>
+  <li>
+    The CSV should have columns like <code>userId</code>, <code>movieId</code>,
+    <code>rating</code>, and optionally, <code>title</code> and
+    <code>genre</code>.
+  </li>
+  <li>Example:</li>
+</ul>
+<pre>
+userId,movieId,rating,title,genre
+1,101,4.5,Inception,Action|Sci-Fi
+2,102,3.0,Titanic,Romance|Drama
+</pre>
+<p>
+  Once uploaded, the system will process the file and notify you when the
+  retraining is complete.
+</p>
+
+<form method="post" enctype="multipart/form-data">
+  <label for="file">Choose CSV File:</label>
+  <input type="file" id="file" name="file" required />
+  <button type="submit">Upload</button>
+</form>
+
+{% with messages = get_flashed_messages(with_categories=true) %} {% if messages
+%} {% for category, message in messages %}
+<div class="alert alert-{{ category }}">{{ message }}</div>
+{% endfor %} {% endif %} {% endwith %} {% endblock %}

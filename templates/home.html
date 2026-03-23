@@ -1,0 +1,40 @@
+{% extends 'base.html' %} {% block content %}
+<h1>Movie Recommender</h1>
+<p>
+  Welcome to the Movie Recommender System! Enter a User ID below to get
+  personalized movie recommendations based on your preferences:
+</p>
+<p>
+  <strong>What is a User ID?</strong> User IDs represent unique users in our
+  system. Each ID corresponds to a specific user's movie preferences. By
+  entering a User ID, you can get recommendations tailored to that user's past
+  ratings and preferences.
+</p>
+<p>
+  If you don't know a specific User ID, try entering a random number (e.g., 1 to
+  943) to explore recommendations for different users.
+</p>
+
+<form method="post" action="/recommend">
+  <label for="user_id">User ID:</label>
+  <input
+    type="text"
+    id="user_id"
+    name="user_id"
+    placeholder="Enter a User ID (e.g., 1, 42, 100)"
+    required
+  />
+  <button type="submit">Get Recommendations</button>
+</form>
+
+{% if recommendations %}
+<h2>Recommendations for User ID {{ user_id }}:</h2>
+<ul>
+  {% for movie in recommendations %}
+  <li>{{ movie }}</li>
+  {% endfor %}
+</ul>
+{% endif %} {% with messages = get_flashed_messages(with_categories=true) %} {%
+if messages %} {% for category, message in messages %}
+<div class="alert alert-{{ category }}">{{ message }}</div>
+{% endfor %} {% endif %} {% endwith %} {% endblock %}
